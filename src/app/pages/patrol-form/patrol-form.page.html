@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Input Patroli</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Kartu Upload Foto -->
+  <ion-card class="card-box">
+    <ion-card-header>
+      <ion-card-title>Foto Patroli</ion-card-title>
+      <ion-card-subtitle>Ambil gambar di area checkpoint</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content class="center">
+      <div class="photo-box" (click)="takePhoto()">
+        <ng-container *ngIf="photoData; else noPhoto">
+          <img [src]="photoData" />
+        </ng-container>
+
+        <ng-template #noPhoto>
+          <ion-icon name="camera" class="camera-icon"></ion-icon>
+          <p>Klik untuk mengambil foto</p>
+        </ng-template>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Kartu Checkpoint -->
+  <ion-card class="card-box">
+    <ion-card-header>
+      <ion-card-title>Checkpoint</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-select [(ngModel)]="checkpoint_id" interface="popover" placeholder="Pilih lokasi">
+          <ion-select-option *ngFor="let c of checkpoints" [value]="c.id">
+            {{ c.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Kartu Catatan -->
+  <ion-card class="card-box">
+    <ion-card-header>
+      <ion-card-title>Catatan Tambahan</ion-card-title>
+      <ion-card-subtitle>Opsional</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-textarea [(ngModel)]="note" placeholder="Tulis catatan bila diperlukan"></ion-textarea>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Kartu Lokasi -->
+  <ion-card class="card-box">
+    <ion-card-header>
+      <ion-card-title>Lokasi Terdeteksi</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Latitude:</strong> {{ latitude }}</p>
+      <p><strong>Longitude:</strong> {{ longitude }}</p>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Tombol Submit -->
+  <ion-button expand="block" color="success" class="submit-btn" (click)="submitPatrol()">
+    Submit Patroli
+  </ion-button>
+
+</ion-content>

@@ -1,0 +1,41 @@
+.card-box {
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 18px;
+}
+
+/* Zona foto */
+.center {
+  text-align: center;
+}
+
+.photo-box {
+  width: 100%;
+  padding: 20px;
+  border: 2px dashed var(--ion-color-medium);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.photo-box:hover {
+  border-color: var(--ion-color-primary);
+}
+
+.photo-box img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.camera-icon {
+  font-size: 60px;
+  color: var(--ion-color-primary);
+  margin-bottom: 8px;
+}
+
+.submit-btn {
+  margin-top: 10px;
+  height: 48px;
+  font-weight: 600;
+  border-radius: 12px;
+}

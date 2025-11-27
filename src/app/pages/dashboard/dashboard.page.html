@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2>Selamat Bekerja</h2>
+  <p>Silakan pilih menu berikut.</p>
+
+  <div class="grid-menu">
+
+    <!-- Patrol Form -->
+    <ion-card (click)="goTo('/pages/patrol-form')" button>
+      <ion-card-content class="menu-card">
+        <img src="assets/patrol.png" class="menu-icon" />
+        <h3>Patrol Form</h3>
+        <p>Input data dan laporan patroli.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Checkpoint -->
+    <ion-card (click)="goTo('/pages/checkpoint')" button>
+      <ion-card-content class="menu-card">
+        <img src="assets/soon.png" class="menu-icon" />
+        <h3>Checkpoint</h3>
+        <p>Lihat dan kelola titik checkpoint.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Users -->
+    <ion-card (click)="goTo('/pages/users')" button>
+      <ion-card-content class="menu-card">
+        <img src="assets/soon.png" class="menu-icon" />
+        <h3>Daftar User</h3>
+        <p>Manajemen akun user.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Coming Soon -->
+    <ion-card>
+      <ion-card-content class="menu-card">
+        <img src="assets/soon.png" class="menu-icon" />
+        <h3>Coming Soon</h3>
+        <p>Fitur tambahan.</p>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

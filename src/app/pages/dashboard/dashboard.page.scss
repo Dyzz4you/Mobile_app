@@ -1,0 +1,31 @@
+.grid-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.menu-card {
+  text-align: center;
+}
+
+.menu-icon {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 10px;
+}
+
+.logout-btn {
+  --background: #e53935;
+  --background-hover: #c62828;
+  --background-activated: #b71c1c;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.logout-btn:active {
+  transform: scale(0.94);
+}

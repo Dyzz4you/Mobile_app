@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Admin Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Greeting -->
+  <h2>Selamat datang, Admin 👋</h2>
+  <p>Ringkasan aktivitas hari ini:</p>
+
+  <!-- Stats Cards -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-card class="stat-card">
+          <ion-card-header>
+            <ion-card-title>Total User</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1>{{ totalUsers }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6">
+        <ion-card class="stat-card">
+          <ion-card-header>
+            <ion-card-title>Laporan Masuk</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <h1>{{ totalReports }}</h1>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <h3>Laporan Terbaru</h3>
+
+  <ion-list>
+    <ion-item *ngFor="let report of recentReports">
+      <ion-label>
+        <h2>{{ report.nama_petugas }}</h2>
+        <p>{{ report.waktu }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

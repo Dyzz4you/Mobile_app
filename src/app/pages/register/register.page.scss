@@ -1,0 +1,64 @@
+.custom-bg {
+  --background: linear-gradient(to bottom right, #6fb1ff, #8cc8ff);
+}
+
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 28px 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+.register-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.register-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.custom-item {
+  --border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.register-btn {
+  margin-top: 10px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+ion-buttons ion-button {
+  --background: transparent;  /* tidak ada latar belakang */
+  --color: #000000;              /* ikon tetap terlihat */
+  box-shadow: none;           /* hilangkan bayangan */
+  border-radius: 0;           /* jangan bulat */
+  width: auto;
+  height: auto;
+}
+
+ion-buttons ion-button ion-icon {
+  font-size: 26px;            /* biar panah lebih terlihat */
+}

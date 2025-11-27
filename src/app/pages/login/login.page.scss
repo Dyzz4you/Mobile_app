@@ -1,0 +1,58 @@
+.custom-bg {
+  --background: linear-gradient(to bottom right, #4e8cff, #6fb1ff);
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  padding: 28px 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.login-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.custom-item {
+  --border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.login-btn {
+  margin-top: 10px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+.register-btn {
+  margin-top: 6px;
+  text-transform: none;
+  font-size: 14px;
+  color: #4e8cff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
