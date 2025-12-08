@@ -4,55 +4,79 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content color="light">
+<ion-content color="light" class="page-bg">
 
+  <!-- LIST ADA DATA -->
   <div *ngIf="patrolList.length > 0" class="list-wrapper">
 
-    <ion-card *ngFor="let item of patrolList" class="patrol-card">
+    <ion-card *ngFor="let item of patrolList" class="modern-card">
 
-      <ion-item lines="none">
+      <ion-item lines="none" class="card-header">
         <ion-avatar slot="start" class="photo-avatar">
           <img [src]="item.photo" />
         </ion-avatar>
 
         <ion-label>
-          <h2 class="note-text">{{ item.note || 'Tidak ada catatan' }}</h2>
-          <p class="date-text">📅 {{ item.patrol_at_local | date:'dd MMM yyyy, HH:mm' }}</p>
-          <p class="location-text">📍 {{ item.latitude }}, {{ item.longitude }}</p>
+          <h2 class="checkpoint-title">{{ item.name || 'Checkpoint Tidak Diketahui' }}</h2>
+
+          <div class="meta-row">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ item.patrol_at_local | date:'dd MMM yyyy, HH:mm' }}</span>
+          </div>
+
+          <div class="meta-row">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ item.latitude }}, {{ item.longitude }}</span>
+          </div>
         </ion-label>
       </ion-item>
 
-      <ion-card-content>
+      <ion-card-content class="card-body">
+
+        <!-- Catatan -->
+        <p class="note-preview">
+          {{ item.note || 'Tidak ada catatan' }}
+        </p>
+
         <ion-button 
-          expand="block" 
-          fill="outline" 
-          size="small" 
+          expand="block"
+          fill="outline"
           color="primary"
+          class="detail-btn"
+          shape="round"
           (click)="toggleDetail(item)"
         >
-          {{ item.showDetail ? 'Tutup' : 'Lihat Detail' }}
+          <ion-icon 
+            slot="start" 
+            [name]="item.showDetail ? 'chevron-up-outline' : 'chevron-down-outline'">
+          </ion-icon>
+          {{ item.showDetail ? 'Tutup Detail' : 'Lihat Detail' }}
         </ion-button>
 
-        <!-- Detail Expand -->
-        <div *ngIf="item.showDetail" class="detail-box">
+        <!-- Data Detail -->
+        <div *ngIf="item.showDetail" class="detail-box fade-in">
 
           <img [src]="item.photo" class="detail-photo" />
 
-          <p><strong>Catatan:</strong> {{ item.note }}</p>
-          <p><strong>Waktu Patrol:</strong> {{ item.patrol_at_local | date:'dd MMM yyyy, HH:mm' }}</p>
-          <p><strong>Latitude:</strong> {{ item.latitude }}</p>
-          <p><strong>Longitude:</strong> {{ item.longitude }}</p>
+          <div class="detail-info">
+            <p><strong>Catatan:</strong> {{ item.note || '-' }}</p>
+            <p><strong>Waktu Patrol:</strong> {{ item.patrol_at_local | date:'dd MMM yyyy, HH:mm' }}</p>
+            <p><strong>Latitude:</strong> {{ item.latitude }}</p>
+            <p><strong>Longitude:</strong> {{ item.longitude }}</p>
+          </div>
 
         </div>
+
       </ion-card-content>
 
     </ion-card>
 
   </div>
 
-  <div *ngIf="patrolList.length === 0" class="empty-box">
+  <!-- TIDAK ADA DATA -->
+  <div *ngIf="patrolList.length === 0" class="empty-box fade-in">
     <img src="assets/empty.png" class="empty-img" />
-    <p>Tidak ada riwayat patrol.</p>
+    <p class="empty-text">Tidak ada riwayat patrol.</p>
   </div>
 
 </ion-content>

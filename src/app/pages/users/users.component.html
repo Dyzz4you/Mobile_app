@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin" class="small-back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Daftar User ({{ users.length }})</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <!-- Form Edit User -->
+  <ion-card *ngIf="showForm">
+    <ion-card-header>
+      <ion-card-title>Edit User</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Username</ion-label>
+        <ion-input [(ngModel)]="form.username"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input type="email" [(ngModel)]="form.email"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Password</ion-label>
+        <ion-input type="password" [(ngModel)]="form.password" placeholder="Kosongkan jika tidak diubah"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Role</ion-label>
+        <ion-select [(ngModel)]="form.role">
+          <ion-select-option value="admin">Admin</ion-select-option>
+          <ion-select-option value="user">User</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Status</ion-label>
+        <ion-select [(ngModel)]="form.is_active">
+          <ion-select-option value="Y">Aktif</ion-select-option>
+          <ion-select-option value="N">Tidak Aktif</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-button expand="full" color="primary" (click)="saveUser()">Update User</ion-button>
+      <ion-button expand="full" color="medium" (click)="cancelForm()">Batal</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Daftar User -->
+  <ion-list>
+    <ion-item *ngFor="let user of users" class="user-item">
+      <ion-avatar slot="start">
+        <img src="assets/user.png" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ user.username }}</h2>
+        <p>Email: {{ user.email }}</p>
+        <small>Role: {{ user.role | titlecase }} | Status: {{ user.is_active === 'Y' ? 'Aktif' : 'Tidak Aktif' }}</small>
+      </ion-label>
+      <div slot="end" class="action-buttons">
+        <button class="icon-btn" (click)="editUser(user)">
+          <img src="assets/icon/edit.png" alt="Edit User">
+        </button>
+        <button class="icon-btn" (click)="deleteUser(user)">
+          <img src="assets/icon/delete.png" alt="Hapus User">
+        </button>
+      </div>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

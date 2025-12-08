@@ -13,12 +13,15 @@ import { HttpClient } from '@angular/common/http';
 })
 export class RegisterPage {
 
+  companyList: any[] = [];
+  factoryList: any[] = [];
+
   regForm = this.fb.group({
     username: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
-    company_id: [1],
-    factory_id: [1],
+    company_id: ['', Validators.required],
+    factory_id: ['', Validators.required],
     is_active: ['Y'],
     created_by: ['system'],
     updated_by: ['system'],
@@ -31,9 +34,53 @@ export class RegisterPage {
     private toast: ToastController
   ) {}
 
-  // ✅ Tambahkan fungsi ini
+  ngOnInit() {
+    this.loadCompanies();
+    this.loadFactories();
+  }
+
+  // =========================
+  // LOAD COMPANY
+  // =========================
+  loadCompanies() {
+    this.http.get('http://localhost:3000/api/companies')
+      .subscribe({
+        next: (res: any) => {
+          this.companyList = res || [];
+          if (this.companyList.length) {
+            this.regForm.patchValue({ company_id: this.companyList[0].id });
+          }
+        },
+        error: (err) => {
+          this.companyList = [];
+          this.showToast('Gagal memuat daftar company');
+          console.error(err);
+        }
+      });
+  }
+
+  // =========================
+  // LOAD FACTORIES
+  // =========================
+  loadFactories() {
+    this.http.get('http://localhost:3000/api/factories')
+      .subscribe({
+        next: (res: any) => {
+          this.factoryList = res || [];
+          if (this.factoryList.length) {
+            this.regForm.patchValue({ factory_id: this.factoryList[0].id });
+          }
+        },
+        error: (err) => {
+          this.factoryList = [];
+          this.showToast('Gagal memuat daftar factory');
+          console.error(err);
+        }
+      });
+  }
+
   goBack() {
-    this.nav.back();         // tombol kembali
+    this.nav.back();
   }
 
   async showToast(msg: string) {
@@ -46,7 +93,6 @@ export class RegisterPage {
   }
 
   onRegister() {
-
     if (this.regForm.invalid) {
       this.showToast('Harap isi semua data dengan benar');
       return;
@@ -56,6 +102,11 @@ export class RegisterPage {
       .subscribe({
         next: () => {
           this.showToast('Akun berhasil dibuat');
+          this.regForm.reset({
+            is_active: 'Y',
+            created_by: 'system',
+            updated_by: 'system'
+          });
           this.nav.navigateBack('/login');
         },
         error: () => {

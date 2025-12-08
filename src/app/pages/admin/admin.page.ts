@@ -1,43 +1,41 @@
-import { Component, OnInit } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { IonicModule, NavController, ToastController } from '@ionic/angular';
 
 @Component({
-  selector: 'app-admin',
+  selector: 'app-Admin',
   standalone: true,
   imports: [IonicModule, CommonModule],
   templateUrl: './admin.page.html',
   styleUrls: ['./admin.page.scss'],
 })
-export class AdminPage implements OnInit {
+export class AdminPage {
 
-  totalUsers: number = 0;
-  totalReports: number = 0;
-  recentReports: any[] = [];
+  constructor(
+    private nav: NavController,
+    private toast: ToastController
+  ) {}
 
-  constructor(private http: HttpClient) {}
-
-  ngOnInit() {
-    this.loadDashboardData();
+  async showToast(msg: string) {
+    const t = await this.toast.create({
+      message: msg,
+      duration: 1500,
+      position: 'bottom'
+    });
+    t.present();
   }
 
-  loadDashboardData() {
-    // GET total user
-    this.http.get('http://localhost:3000/api/users/count').subscribe((res: any) => {
-      this.totalUsers = res.count;
-    });
-
-    // GET total report
-    this.http.get('http://localhost:3000/api/reports/count').subscribe((res: any) => {
-      this.totalReports = res.count;
-    });
-
-    // GET laporan terbaru
-    this.http.get('http://localhost:3000/api/reports/latest')
-      .subscribe((res: any) => {
-        this.recentReports = res;
-      });
+  goTo(path: string) {
+    this.nav.navigateForward(path);
   }
 
+  logout() {
+    this.showToast('Berhasil logout');
+
+    // Hapus session jika diperlukan
+    localStorage.removeItem('user');
+    sessionStorage.clear();
+
+    this.nav.navigateRoot('/login');
+  }
 }

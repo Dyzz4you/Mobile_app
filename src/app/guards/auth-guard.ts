@@ -10,15 +10,15 @@ export const authGuard: CanActivateFn = (route, state) => {
     return false;
   }
 
-  // jika user mencoba ke halaman admin
-  if (state.url.startsWith('/pages/admin') && role !== 'admin') {
+  // jika user mencoba akses admin
+  if (state.url.startsWith('/admin') && role !== 'admin') {
     window.location.href = '/tabs/dashboard';
     return false;
   }
 
   // jika admin mencoba masuk dashboard user
   if (state.url.startsWith('/tabs') && role === 'admin') {
-    window.location.href = '/pages/admin';
+    window.location.href = '/admin';
     return false;
   }
 

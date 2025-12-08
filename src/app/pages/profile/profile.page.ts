@@ -68,38 +68,45 @@ export class ProfilePage implements OnInit {
     this.confirmPassword = '';
   }
 
-  changePassword() {
-    if (!this.oldPassword || !this.newPassword || !this.confirmPassword) {
-      this.showToast('Harap isi semua kolom');
-      return;
-    }
-
-    if (this.newPassword !== this.confirmPassword) {
-      this.showToast('Konfirmasi password tidak cocok');
-      return;
-    }
-
-    // ---------------------------------------
-    // KIRIM KE BACKEND PUT /users/:id
-    // ---------------------------------------
-    const payload: any = {
-      username: this.user.username,
-      email: this.user.email,
-      is_active: this.user.is_active,
-      password: this.newPassword   // 👉 GANTI PASSWORD
-    };
-
-    this.http.put(`http://localhost:3000/api/users/${this.user.id}`, payload)
-      .subscribe({
-        next: async () => {
-          this.showToast('Password berhasil diperbarui');
-          this.closePasswordModal();
-        },
-        error: () => {
-          this.showToast('Gagal mengubah password');
-        }
-      });
+changePassword() {
+  if (!this.oldPassword || !this.newPassword || !this.confirmPassword) {
+    this.showToast('Harap isi semua kolom');
+    return;
   }
+
+  if (this.newPassword !== this.confirmPassword) {
+    this.showToast('Konfirmasi password tidak cocok');
+    return;
+  }
+
+  const payload: any = {
+    username: this.user.username,
+    email: this.user.email,
+    is_active: this.user.is_active,
+    password: this.newPassword
+  };
+
+  this.http.put(`http://localhost:3000/api/users/${this.user.id}`, payload)
+    .subscribe({
+      next: async () => {
+
+        this.showToast('Password berhasil diperbarui');
+
+        // Tutup modal
+        this.closePasswordModal();
+
+        // Hapus sesi user
+        localStorage.removeItem('token');
+        localStorage.removeItem('loggedUser');
+
+        // Navigasi ke login
+        this.nav.navigateRoot('/login');
+      },
+      error: () => {
+        this.showToast('Gagal mengubah password');
+      }
+    });
+}
 
   async showToast(msg: string) {
     const toast = await this.toast.create({

@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin" class="small-back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Riwayat Patroli</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LIST DATA -->
+  <ion-list *ngIf="patrols.length > 0 && !selectedPatrol">
+    <ion-item 
+      *ngFor="let p of patrols"
+      (click)="openDetail(p.id)"
+      detail="true"
+    >
+      <ion-label>
+        <h2>{{ p.name }} ({{ p.code }})</h2>
+        <p>{{ p.patrol_at | date:'medium' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="empty" *ngIf="patrols.length === 0">
+    Tidak ada data patroli.
+  </div>
+
+  <!-- DETAIL -->
+  <div class="detail-box" *ngIf="selectedPatrol">
+
+    <ion-card>
+
+      <ion-card-header>
+        <ion-card-title>Detail Patroli</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p><b>Checkpoint:</b> {{ selectedPatrol.name }} ({{ selectedPatrol.code }})</p>
+        <p><b>User:</b> {{ selectedPatrol.user_name }}</p>
+        <p><b>Tanggal:</b> {{ selectedPatrol.patrol_at | date:'medium' }}</p>
+        <p><b>Catatan:</b> {{ selectedPatrol.note || '-' }}</p>
+        <p><b>Lokasi:</b> {{ selectedPatrol.latitude }}, {{ selectedPatrol.longitude }}</p>
+
+        <div class="photo" *ngIf="selectedPatrol.photo">
+          <img [src]="selectedPatrol.photo" alt="Patrol Photo">
+        </div>
+
+        <ion-button expand="full" color="medium" class="ion-margin-top" (click)="closeDetail()">
+          Tutup
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
     <ion-title>Input Patroli</ion-title>
   </ion-toolbar>
@@ -9,14 +9,53 @@
 
 <ion-content class="ion-padding">
 
-  <!-- Kartu Upload Foto -->
+  <!-- 1. SCAN QR -->
   <ion-card class="card-box">
     <ion-card-header>
-      <ion-card-title>Foto Patroli</ion-card-title>
-      <ion-card-subtitle>Ambil gambar di area checkpoint</ion-card-subtitle>
+      <ion-card-title>Scan QR Checkpoint</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-button expand="block" color="secondary" (click)="startScan()">
+        Scan QR
+      </ion-button>
+
+      <!-- Video Scan -->
+      <div *ngIf="isScanning" class="scan-container">
+        <video #videoPreview autoplay muted playsinline></video>
+
+        <div class="scan-frame"></div>
+        <div class="laser-line"></div>
+
+        <ion-button color="danger" expand="block" class="stop-btn" (click)="stopScan()">
+          Stop Scan
+        </ion-button>
+      </div>
+
+      <!-- Result -->
+      <div *ngIf="scannedCheckpoint" class="checkpoint-result">
+        <ion-icon name="checkmark-circle" color="success" style="font-size: 28px;"></ion-icon>
+        <h2>{{ scannedCheckpoint.name }}</h2>
+      </div>
+
+      <p *ngIf="scanAttempt && !scannedCheckpoint" class="scan-error">
+        QR tidak dikenali!
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- 2. FOTO KEADAAN -->
+  <ion-card class="card-box">
+    <ion-card-header>
+      <ion-card-title>Foto Lokasi</ion-card-title>
+      <ion-card-subtitle>Ambil kondisi nyata area checkpoint</ion-card-subtitle>
     </ion-card-header>
 
     <ion-card-content class="center">
+
       <div class="photo-box" (click)="takePhoto()">
         <ng-container *ngIf="photoData; else noPhoto">
           <img [src]="photoData" />
@@ -24,60 +63,35 @@
 
         <ng-template #noPhoto>
           <ion-icon name="camera" class="camera-icon"></ion-icon>
-          <p>Klik untuk mengambil foto</p>
+          <p>Klik untuk ambil foto</p>
         </ng-template>
       </div>
+
     </ion-card-content>
   </ion-card>
 
 
-  <!-- Kartu Checkpoint -->
+  <!-- 3. CATATAN -->
   <ion-card class="card-box">
     <ion-card-header>
-      <ion-card-title>Checkpoint</ion-card-title>
-    </ion-card-header>
-
-    <ion-card-content>
-      <ion-item lines="full">
-        <ion-select [(ngModel)]="checkpoint_id" interface="popover" placeholder="Pilih lokasi">
-          <ion-select-option *ngFor="let c of checkpoints" [value]="c.id">
-            {{ c.name }}
-          </ion-select-option>
-        </ion-select>
-      </ion-item>
-    </ion-card-content>
-  </ion-card>
-
-
-  <!-- Kartu Catatan -->
-  <ion-card class="card-box">
-    <ion-card-header>
-      <ion-card-title>Catatan Tambahan</ion-card-title>
+      <ion-card-title>Catatan</ion-card-title>
       <ion-card-subtitle>Opsional</ion-card-subtitle>
     </ion-card-header>
 
     <ion-card-content>
-      <ion-textarea [(ngModel)]="note" placeholder="Tulis catatan bila diperlukan"></ion-textarea>
+      <ion-textarea
+        [(ngModel)]="note"
+        placeholder="Tulis catatan (opsional)...">
+      </ion-textarea>
     </ion-card-content>
   </ion-card>
 
 
-  <!-- Kartu Lokasi -->
-  <ion-card class="card-box">
-    <ion-card-header>
-      <ion-card-title>Lokasi Terdeteksi</ion-card-title>
-    </ion-card-header>
-
-    <ion-card-content>
-      <p><strong>Latitude:</strong> {{ latitude }}</p>
-      <p><strong>Longitude:</strong> {{ longitude }}</p>
-    </ion-card-content>
-  </ion-card>
-
-
-  <!-- Tombol Submit -->
-  <ion-button expand="block" color="success" class="submit-btn" (click)="submitPatrol()">
+  <!-- 4. SUBMIT -->
+  <ion-button expand="block" color="success" (click)="submitPatrol()">
     Submit Patroli
   </ion-button>
 
 </ion-content>
+<script type="module" src="build/pwa-elements.esm.js"></script>
+<script nomodule src="build/pwa-elements.js"></script>

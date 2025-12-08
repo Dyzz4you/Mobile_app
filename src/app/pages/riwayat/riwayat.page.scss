@@ -1,21 +1,100 @@
-.patrol-card {
-  border-radius: 15px;
-  margin-bottom: 15px;
+.page-bg {
+  --background: #f0f2f5;
+}
+
+.list-wrapper {
+  padding: 16px;
+}
+
+.modern-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card-header {
+  --background: transparent;
 }
 
 .photo-avatar img {
   object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+}
+
+.checkpoint-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  margin-top: 2px;
+
+  ion-icon {
+    font-size: 16px;
+    color: #666;
+  }
+}
+
+.note-preview {
+  margin-top: 10px;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.detail-btn {
+  margin-top: 12px;
+  font-weight: 500;
 }
 
 .detail-box {
-  margin-top: 10px;
+  margin-top: 15px;
   padding: 12px;
-  background: #f8f8f8;
-  border-radius: 10px;
+  border-radius: 15px;
+  background: #fafafa;
 }
 
 .detail-photo {
   width: 100%;
-  border-radius: 10px;
-  margin-bottom: 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-info p {
+  font-size: 0.95rem;
+  margin: 6px 0;
+}
+
+/* EMPTY STATE */
+.empty-box {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.empty-img {
+  width: 150px;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  margin-top: 15px;
+  color: #777;
+}
+
+/* ANIMATION */
+.fade-in {
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }

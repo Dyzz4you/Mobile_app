@@ -1,11 +1,9 @@
 <ion-header>
   <ion-toolbar color="secondary">
     <ion-buttons slot="start">
-      <ion-button (click)="goBack()">
-        <ion-icon name="arrow-back"></ion-icon>
-      </ion-button>
+      <ion-back-button defaultHref="/login">
+      </ion-back-button>
     </ion-buttons>
-
 
     <ion-title>Daftar Akun</ion-title>
   </ion-toolbar>
@@ -29,22 +27,36 @@
 
         <ion-item class="custom-item">
           <ion-label position="floating">Email</ion-label>
-          <ion-input formControlName="email" type="email"></ion-input>
+          <ion-input type="email" formControlName="email"></ion-input>
         </ion-item>
 
         <ion-item class="custom-item">
           <ion-label position="floating">Password</ion-label>
-          <ion-input formControlName="password" type="password"></ion-input>
+          <ion-input type="password" formControlName="password"></ion-input>
         </ion-item>
 
+        <!-- ======================== -->
+        <!-- PILIH COMPANY (NAMA) -->
+        <!-- ======================== -->
         <ion-item class="custom-item">
-          <ion-label position="floating">Company ID</ion-label>
-          <ion-input type="number" formControlName="company_id"></ion-input>
+          <ion-label position="floating">Pilih Company</ion-label>
+          <ion-select interface="alert" formControlName="company_id">
+            <ion-select-option *ngFor="let c of companyList" [value]="c.id">
+              {{ c.name }}
+            </ion-select-option>
+          </ion-select>
         </ion-item>
 
+        <!-- ======================== -->
+        <!-- PILIH FACTORY (NAMA) -->
+        <!-- ======================== -->
         <ion-item class="custom-item">
-          <ion-label position="floating">Factory ID</ion-label>
-          <ion-input type="number" formControlName="factory_id"></ion-input>
+          <ion-label position="floating">Pilih Factory</ion-label>
+          <ion-select interface="alert" formControlName="factory_id">
+            <ion-select-option *ngFor="let f of factoryList" [value]="f.id">
+              {{ f.name }}
+            </ion-select-option>
+          </ion-select>
         </ion-item>
 
         <ion-button expand="block" type="submit" class="register-btn">

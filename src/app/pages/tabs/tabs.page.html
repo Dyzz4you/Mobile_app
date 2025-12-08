@@ -8,22 +8,15 @@
       <ion-label>Dashboard</ion-label>
     </ion-tab-button>
 
-    <!-- Profile -->
-    <ion-tab-button tab="profile" [routerLink]="['/tabs/profile']">
-      <img src="assets/icon/user.png" class="tab-icon" />
-      <ion-label>Profile</ion-label>
-    </ion-tab-button>
-
     <!-- Riwayat (tab berbeda, bukan profile lagi!) -->
     <ion-tab-button tab="riwayat" [routerLink]="['/tabs/riwayat']">
       <img src="assets/icon/history.png" class="tab-icon" />
       <ion-label>Riwayat</ion-label>
     </ion-tab-button>
-
-    <!-- Logout -->
-    <ion-tab-button (click)="onLogout()">
-      <img src="assets/icon/exit.png" class="tab-icon" />
-      <ion-label>Logout</ion-label>
+   <!-- Profile -->
+    <ion-tab-button tab="profile" [routerLink]="['/tabs/profile']">
+      <img src="assets/icon/user.png" class="tab-icon" />
+      <ion-label>Profile</ion-label>
     </ion-tab-button>
 
   </ion-tab-bar>

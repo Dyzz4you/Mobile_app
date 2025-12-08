@@ -46,23 +46,20 @@ export class LoginPage {
       .subscribe({
         next: (user: any) => {
 
-          // cek password
           if (user.password === password) {
-
-            // simpan token login
             localStorage.setItem('token', 'loggedin');
-
-            // simpan full data user (termasuk role)
             localStorage.setItem('loggedUser', JSON.stringify(user));
             localStorage.setItem('role', user.role);
 
             this.showToast('Login sukses');
 
+            console.log('Redirect ke role:', user.role);
+
             // === REDIRECT BERDASARKAN ROLE ===
             if (user.role === 'admin') {
-              this.nav.navigateRoot('/pages/admin');   // admin dashboard
+              this.nav.navigateRoot(['/admin']);   // admin dashboard
             } else {
-              this.nav.navigateRoot('/tabs/dashboard'); // dashboard user biasa
+              this.nav.navigateRoot(['/tabs/dashboard']); // dashboard user biasa
             }
 
           } else {
